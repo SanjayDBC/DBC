@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DBC.PharmaStudy Hub - Pharmacy Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for Theme Management */
+        :root {
+            /* Light Theme */
+            --primary: #1877f2;
+            --primary-dark: #0e5cbf;
+            --primary-light: #e7f3ff;
+            --secondary: #34c759;
+            --secondary-dark: #2aa44c;
+            --accent: #ff9500;
+            --accent-dark: #e67e00;
+            --text-primary: #1c1c1e;
+            --text-secondary: #606770;
+            --text-tertiary: #8e8e93;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9f9f9;
+            --bg-tertiary: #f0f2f5;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --header-height: 60px;
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --text-primary: #e4e6eb;
+            --text-secondary: #b0b3b8;
+            --text-tertiary: #8a8d91;
+            --bg-primary: #121212;
+            --bg-secondary: #1c1c1e;
+            --bg-tertiary: #242526;
+            --card-bg: #1e1e1e;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.25);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.35);
+        }
+
+        /* Base Styles */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent; /* Remove blue tap highlight */
+        }
+        
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Remove blue highlight on buttons and interactive elements */
+        button, .course-card, .specialization-card, .semester-card, 
+        .subject-card, .tool-card, .back-button {
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        /* Header with Navigation */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-primary);
+            box-shadow: var(--shadow-sm);
+            padding: 0 16px;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-subtext {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-left: 5px;
+            font-weight: 500;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 20px 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 24px 0 16px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+       
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background: var(--bg-tertiary);
+        }
+    
+        
+
+        
+       /* Footer */
+.footer {
+background: var(--bg-secondary);
+padding: 24px 16px;
+margin-top: auto;
+}
+
+.footer-content {  
+        max-width: 1200px;  
+        margin: 0 auto;  
+        display: grid;  
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));  
+        gap: 24px;  
+    }  
+
+    .footer-section {  
+        display: flex;  
+        flex-direction: column;  
+        gap: 12px;  
+    }  
+
+    .footer-title {  
+        font-size: 1rem;  
+        font-weight: 600;  
+        color: var(--text-primary);  
+    }  
+
+    .footer-links {  
+        display: flex;  
+        flex-direction: column;  
+        gap: 8px;  
+    }  
+
+    .footer-link {  
+        font-size: 0.9rem;  
+        color: var(--text-secondary);  
+        text-decoration: none;  
+        transition: var(--transition);  
+        cursor: pointer;  
+    }  
+
+    .footer-link:hover {  
+        color: var(--primary);  
+    }  
+
+    .footer-bottom {  
+        max-width: 1200px;  
+        margin: 24px auto 0;  
+        padding-top: 16px;  
+        border-top: 1px solid var(--bg-tertiary);  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+        flex-wrap: wrap;  
+        gap: 16px;  
+    }
+
+        .copyright {
+            font-size: 0.83rem;
+            text-align: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            
+            
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-tertiary);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            margin-bottom: 16px;
+        }
+
+        .modal-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .modal-list {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .modal-list li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        /* Legal Accordion Styles */
+        .legal-accordion {
+            margin-top: 16px;
+        }
+
+        .accordion-item {
+            margin-bottom: 8px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 16px;
+            text-align: left;
+            background: var(--bg-tertiary);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .accordion-header::after {
+            content: '\f078';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active::after {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 16px;
+            background: var(--bg-secondary);
+        }
+
+        .accordion-content.active {
+            max-height: 300px;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .accordion-content p {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        .accordion-content h4 {
+            margin: 16px 0 8px;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Selection Prevention */
+        .no-select {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+.back-button:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Chapter Content */
+        .chapter-container {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+        }
+
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 24px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        .subsection-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin: 16px 0 8px;
+        }
+
+        .chapter-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .key-point {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: var(--radius-sm);
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        .diagram-placeholder {
+            background: var(--bg-tertiary);
+            border: 1px dashed var(--text-tertiary);
+            padding: 16px;
+            margin: 16px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--bg-tertiary);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .welcome-heading {
+                font-size: 1.5rem;
+            }                    
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .modal-content {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 0 12px;
+            }
+            
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .main-content {
+                padding: 16px 12px;
+            }
+            
+            
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Share Button and Menu */
+.share-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.share-toggle:hover {
+    background: var(--bg-tertiary);
+}
+
+.share-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1001;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.share-modal.active {
+    display: flex;
+}
+
+.share-content {
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    max-width: 320px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+.share-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.share-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.share-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.share-close:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.share-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.share-platforms {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.share-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    justify-content: center;
+}
+
+.share-btn:hover {
+    background: var(--bg-tertiary);
+    transform: translateY(-1px);
+}
+
+.whatsapp { color: #25D366; }
+.telegram { color: #0088cc; }
+.facebook { color: #1877f2; }
+.twitter { color: #1DA1F2; }
+.native { background: var(--primary); color: white; }
+
+.native:hover { background: var(--primary-dark); }
+
+/* Responsive for small screens */
+@media (max-width: 480px) {
+    .share-content { padding: 16px; max-width: 90%; }
+}
+        
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="logo" aria-label="PharmaStudy Hub Legal Information" onclick="showLegalModal()">
+            <div class="logo-icon">
+                <i class="fas fa-pills"></i>
+            </div>
+            <div>
+                <div class="logo-text">PharmaStudy Hub</div>
+                <div class="logo-subtext">DBC Pvt Ltd Narwana</div>
+            </div>
+        </div>
+        
+        <div class="nav-container">
+    <button class="share-toggle" onclick="toggleShareMenu()" aria-label="Share PharmaStudy Hub">
+        <i class="fas fa-share-alt"></i>
+    </button>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+</div>
+    </header>
+  
+  <main class="main-content">
+        <!-- Back Button -->
+        <button class="back-button" onclick="window.close()">
+            <i class="fas fa-arrow-left"></i>
+            Back to Units
+        </button>
+
+        <!-- Chapter Content -->
+        <div class="chapter-container">
+            <h1 class="chapter-title">Unit 1: Human Anatomy and Physiology I (BP101T)</h1>
+            <p class="chapter-text">This unit provides a comprehensive foundation for B.Pharm students, covering the structural and functional organization of the human body. Understanding these concepts is critical for pharmacists to predict drug behavior, optimize formulations, and ensure effective patient counseling. The unit is divided into three key areas: Introduction to the Human Body, Cellular Level of Organization, and Tissue Level of Organization.</p>
+
+            <!-- Section 1: Introduction to the Human Body -->
+            <h2 class="section-title"><i class="fas fa-user"></i> 1. Introduction to the Human Body</h2>
+            <p class="chapter-text">The human body is a highly organized system that maintains homeostasis through coordinated interactions among cells, tissues, organs, and systems. Anatomy (structure) and physiology (function) are interlinked disciplines that form the basis for understanding drug action, metabolism, and pharmacokinetics.</p>
+
+            <h3 class="subsection-title">1.1 Definition and Scope</h3>
+            <p class="chapter-text">Anatomy, derived from Greek "anatome" (to cut up), examines the body’s structure at macroscopic (gross anatomy) and microscopic (histology) levels. Physiology, from "physis" (nature) and "logos" (study), explores how these structures function to sustain life. For pharmacists, this knowledge is essential for:</p>
+            <ul>
+                <li>Understanding drug delivery routes (e.g., oral drugs interact with gastrointestinal anatomy).</li>
+                <li>Predicting drug absorption based on physiological barriers (e.g., blood-brain barrier).</li>
+                <li>Assessing organ-specific drug metabolism (e.g., liver’s role in first-pass metabolism).</li>
+            </ul>
+            <div class="key-point">Key Point: Anatomy and physiology inform pharmacokinetic parameters like absorption, distribution, metabolism, and excretion (ADME), critical for drug design.</div>
+
+            <h3 class="subsection-title">1.2 Levels of Structural Organization</h3>
+            <p class="chapter-text">The body is organized hierarchically:</p>
+            <ol>
+                <li><strong>Chemical Level:</strong> Atoms and molecules (e.g., proteins, lipids) form the basis of cellular structures.</li>
+                <li><strong>Cellular Level:</strong> Cells are the basic units of life, specialized for specific functions (e.g., hepatocytes metabolize drugs).</li>
+                <li><strong>Tissue Level:</strong> Groups of similar cells form tissues (e.g., epithelial tissue in the skin as a drug barrier).</li>
+                <li><strong>Organ Level:</strong> Organs combine tissues for complex functions (e.g., stomach in drug absorption).</li>
+                <li><strong>System Level:</strong> Organ systems (e.g., digestive, nervous) work together.</li>
+                <li><strong>Organism Level:</strong> The entire body integrates all systems.</li>
+            </ol>
+            <div class="diagram-placeholder">[Diagram: Levels of Structural Organization – Chemical to Organism]</div>
+
+            <h3 class="subsection-title">1.3 Anatomical Terminology</h3>
+            <p class="chapter-text">Standard terms describe body positions and directions:</p>
+            <table>
+                <tr>
+                    <th>Term</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Superior/Inferior</td>
+                    <td>Above/below (e.g., head is superior to chest).</td>
+                </tr>
+                <tr>
+                    <td>Anterior/Posterior</td>
+                    <td>Front/back (e.g., heart is anterior to spine).</td>
+                </tr>
+                <tr>
+                    <td>Medial/Lateral</td>
+                    <td>Toward/away from midline (e.g., nose is medial to eyes).</td>
+                </tr>
+            </table>
+            <p class="chapter-text">Planes (sagittal, frontal, transverse) and cavities (dorsal, ventral) further describe spatial relationships, aiding pharmacists in understanding drug administration sites.</p>
+
+            <h3 class="subsection-title">1.4 Homeostasis</h3>
+            <p class="chapter-text">Homeostasis maintains stable internal conditions (e.g., temperature, pH). It involves:</p>
+            <ul>
+                <li><strong>Negative Feedback:</strong> Reverses deviations (e.g., insulin lowers blood glucose).</li>
+                <li><strong>Positive Feedback:</strong> Amplifies changes (e.g., oxytocin in childbirth).</li>
+            </ul>
+            <div class="key-point">Key Point: Drugs often target homeostatic mechanisms (e.g., antihypertensives regulate blood pressure).</div>
+
+            <!-- Section 2: Cellular Level of Organization -->
+            <h2 class="section-title"><i class="fas fa-dna"></i> 2. Cellular Level of Organization</h2>
+            <p class="chapter-text">Cells are the basic structural and functional units of life, critical for drug interactions. For pharmacists, understanding cellular processes informs drug targeting (e.g., receptor-specific drugs).</p>
+
+            <h3 class="subsection-title">2.1 Cell Structure</h3>
+            <p class="chapter-text">A typical cell consists of:</p>
+            <ul>
+                <li><strong>Plasma Membrane:</strong> A phospholipid bilayer with proteins that controls entry/exit of substances (e.g., affects drug permeability).</li>
+                <li><strong>Cytoplasm:</strong> Contains cytosol and organelles (e.g., mitochondria for energy, relevant for drugs like metformin).</li>
+                <li><strong>Nucleus:</strong> Houses DNA, controlling protein synthesis (target for chemotherapeutic agents).</li>
+            </ul>
+            <div class="diagram-placeholder">[Diagram: Structure of a Human Cell]</div>
+
+            <h3 class="subsection-title">2.2 Cell Functions</h3>
+            <p class="chapter-text">Key functions include:</p>
+            <ul>
+                <li><strong>Metabolism:</strong> Catabolism (energy release) and anabolism (synthesis), affected by drugs like statins.</li>
+                <li><strong>Transport:</strong> Passive (diffusion, osmosis) and active (pumps, endocytosis) mechanisms influence drug uptake.</li>
+                <li><strong>Cell Division:</strong> Mitosis (somatic cells) and meiosis (gametes) are targets for anticancer drugs.</li>
+            </ul>
+
+            <h3 class="subsection-title">2.3 Cell Communication</h3>
+            <p class="chapter-text">Cells communicate via signaling molecules and receptors, critical for drugs like beta-blockers that target adrenergic receptors. Types include:</p>
+            <ul>
+                <li>Autocrine (self-signaling).</li>
+                <li>Paracrine (local signaling).</li>
+                <li>Endocrine (hormonal, long-distance).</li>
+            </ul>
+            <div class="key-point">Key Point: Receptor-ligand interactions are the basis for many pharmacological interventions.</div>
+
+            <!-- Section 3: Tissue Level of Organization -->
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> 3. Tissue Level of Organization</h2>
+            <p class="chapter-text">Tissues are groups of similar cells performing specific functions. For pharmacists, tissues are critical as drug administration sites and barriers.</p>
+
+            <h3 class="subsection-title">3.1 Epithelial Tissue</h3>
+            <p class="chapter-text">Covers surfaces and lines cavities, acting as a barrier or absorptive surface:</p>
+            <ul>
+                <li><strong>Types:</strong> Simple (single layer, e.g., alveoli for gas exchange) and stratified (multiple layers, e.g., skin).</li>
+                <li><strong>Functions:</strong> Protection (skin), absorption (intestines), secretion (glands).</li>
+            </ul>
+            <div class="key-point">Key Point: Epithelial tissue in the gut influences oral drug bioavailability.</div>
+
+            <h3 class="subsection-title">3.2 Connective Tissue</h3>
+            <p class="chapter-text">Supports and binds structures, with a matrix of fibers and cells:</p>
+            <ul>
+                <li><strong>Types:</strong> Loose (adipose), dense (tendons), specialized (bone, cartilage, blood).</li>
+                <li><strong>Cells:</strong> Fibroblasts, adipocytes, macrophages.</li>
+                <li><strong>Pharmacy Relevance:</strong> Blood as a connective tissue transports drugs; bone marrow is a site for hematopoiesis, affected by drugs like erythropoietin.</li>
+            </ul>
+
+            <h3 class="subsection-title">3.3 Muscular Tissue</h3>
+            <p class="chapter-text">Enables movement:</p>
+            <ul>
+                <li><strong>Skeletal:</strong> Voluntary, striated (target for muscle relaxants).</li>
+                <li><strong>Smooth:</strong> Involuntary, in organs (e.g., bronchodilators affect airway smooth muscle).</li>
+                <li><strong>Cardiac:</strong> Involuntary, heart-specific (target for beta-blockers).</li>
+            </ul>
+
+            <h3 class="subsection-title">3.4 Nervous Tissue</h3>
+            <p class="chapter-text">Conducts impulses for communication:</p>
+            <ul>
+                <li><strong>Neurons:</strong> Transmit signals (target for antidepressants, anticonvulsants).</li>
+                <li><strong>Neuroglia:</strong> Support neurons, maintain homeostasis.</li>
+            </ul>
+            <div class="diagram-placeholder">[Diagram: Types of Tissues and Their Structures]</div>
+        </div>
+    </main>
+  
+         
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">PharmaStudy Hub</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+                    Empowering pharmacy students with comprehensive learning resources and interactive tools With DBC Pvt Ltd Narwana.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-title">Resources🎒</h3>
+                <div class="footer-links">
+                    <a class="footer-link" onclick="showPaidModal()">Study Materials</a>
+                    <a class="footer-link" onclick="showPaidModal()">Practice Exams</a>
+                    <a class="footer-link" onclick="showPaidModal()">Video Lectures</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-title">Support <i class="fas fa-headset" style="color:; font-size:16px;"></i></h3>
+                <div class="footer-links">
+                    <a class="footer-link" onclick="showHelpCenterModal()">Help Center</a>
+                    <a class="footer-link" onclick="showContactModal()">Contact Us</a>
+                    <a class="footer-link" onclick="showFeedbackModal()">Feedback</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="copyright" onclick="showLegalModal()">&copy; 2025 DBC PVT LTD Narwana. All Rights Reserved.<br> Privacy Policy.<span style="margin-left: 15px;"></span>Terms & Conditons.<span style="margin-left: 15px;"></span>About-Us.</div>
+        </div>
+    </footer>
+
+    
+    <style>
+  .modal-title {
+    color: #1877F2; /* blue color */
+  }
+</style>
+   
+
+    <!-- Legal Modal with Accordion -->
+    <div id="legal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Legal Information <i class="fas fa-balance-scale"></i></h2>
+                <button class="modal-close" onclick="closeModal('legal-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="legal-accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">Terms and Conditions</button>
+                        <div class="accordion-content">
+                            <h4>CONTRACTUAL BINDING AGREEMENT</h4>
+                            <p>This legal instrument("Agreement") is established between 🛡️<b>DBC Pvt Ltd Narwana</b> a company incorporated under the Companies Act, 2013, with its registered office situated at Near Navdeep Stadium, Narwana, District Jind, Haryana, India, 126116 ("Company," "we," "us," "our") and you, the end user ("User," "you," "your"). By accessing, browsing, or using the web application located at ("PharmaStudy Hub" or the "Service"), you manifest your unequivocal and express acknowledgment that you have read, understood, and without any qualification or reservation, agree to be bound by all the terms, conditions, and notices contained herein. IF YOU DO NOT AGREE TO ALL OF THESE TERMS, YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICE AND YOU MUST DISCONTINUE USE IMMEDIATELY.</p>
+                            
+                            <h4>DEFINITIONS AND THIRD-PARTY SERVICES</h4>
+                            <p>The Service,including its backend architecture, functionality, and certain educational content, has been developed and is provided with the assistance of <b>VIDHI_PROJECTS Chandigarh </b>("Third-Party Developer"), an independent entity. All content and services, regardless of origin, are presented under the auspices of and are the ultimate responsibility of 🛡️<b>DBC Pvt Ltd Narwana</b>. References to "the Service" include all elements provided by the Third-Party Developer.</p>
+                            
+                            <h4>MODIFICATION OF TERMS</h4>
+                            <p>The Company reserves the unilateral right,at its sole and absolute discretion, to alter, amend, modify, or replace these Terms at any time without prior notice. The most current version of the Terms will supersede all previous versions. It is your sole and non-delegable responsibility to review these Terms periodically for any changes. Your continued use of the Service following the posting of any changes to the Terms constitutes your irrevocable acceptance of those changes.</p>
+                            
+                            <h4>INTELLECTUAL PROPERTY RIGHTS</h4>
+                            <p>The Service,including but not limited to its original content, features, functionality, layout, design, graphics, compilation, and all other aspects (the "Proprietary Material"), are and shall remain the exclusive property of 🛡️<b>DBC Pvt Ltd Narwana</b> and its licensors, including <b>VIDHI_PROJECTS Chandigarh</b>, who has provided certain licensed materials. The Service is protected by copyright, trademark, and other laws of both India and foreign countries. Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of the Company. All rights not expressly granted herein are reserved.</p>
+                            
+                            <h4>USER CONDUCT AND RESTRICTIONS</h4>
+                            <p>You are granted a limited,non-exclusive, non-transferable, and revocable license to use the Service for personal, non-commercial educational purposes. You expressly covenant and agree NOT to: a)Use the Service for any illegal or unauthorized purpose. b)Violate any laws in your jurisdiction (including but not limited to copyright laws). c)Attempt to interfere with, compromise the system integrity or security of, or decipher any transmissions to or from the servers running the Service. d)Use any robot, spider, scraper, or other automated means to access the Service for any purpose without our express written permission. e)Take any action that imposes, or may impose at our sole discretion an unreasonable or disproportionately large load on our infrastructure.</p>
+                            
+                            <h4>DISCLAIMER OF WARRANTIES; LIMITATION OF LIABILITY</h4>
+                            <p>THE SERVICE AND ALL INCLUDED CONTENT ARE PROVIDED BY THE COMPANY AND ITS THIRD-PARTY DEVELOPER ON AN"AS IS" AND "AS AVAILABLE" BASIS WITHOUT ANY WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMISSIBLE BY APPLICABLE LAW IN JIND, HARYANA, THE COMPANY AND VIDHI PROJECTS CHANDIGARH DISCLAIM ALL WARRANTIES, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
+                            
+                            <p>NEITHER THE COMPANY NOR VIDHI PROJECTS CHANDIGARH SHALL BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES RESULTING FROM YOUR ACCESS TO OR USE OF, OR INABILITY TO ACCESS OR USE, THE SERVICE, WHETHER BASED ON WARRANTY, CONTRACT, TORT (INCLUDING NEGLIGENCE), OR ANY OTHER LEGAL THEORY, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+                            
+                            <h4>INDEMNIFICATION</h4>
+                            <p>You hereby agree to indemnify,defend, and hold harmless DBC Pvt Ltd Narwana, Vidhi Projects Chandigarh, and their respective officers, directors, employees, and agents from and against any and all claims, damages, obligations, losses, liabilities, costs, debts, and expenses (including but not limited to attorney's fees) arising from: (i) your use of and access to the Service; (ii) your violation of any term of these Terms; or (iii) your violation of any third-party right, including without limitation any copyright, property, or privacy right.</p>
+                            
+                            <h4>GOVERNING LAW AND JURISDICTION</h4>
+                            <p>This Agreement and any separate agreements whereby we provide you Services shall be governed by and construed in accordance with the laws of India,without regard to its conflict of law provisions. You irrevocably consent to the exclusive jurisdiction and venue of the courts located in <b>Narwana, District Jind, Haryana, India</b>, for the resolution of any dispute, action, or proceeding arising out of or relating to this Agreement or your use of the Service.</p>
+                            
+                            <h4>SEVERABILITY</h4>
+                            <p><b>If any provision of these Terms is held to be invalid,illegal, or unenforceable by a court of competent jurisdiction in Narwana, Jind, the remaining provisions of these Terms will remain in full force and effect</b>.</p>
+                            
+                            <h4>CONTACT INFORMATION</h4>
+                            <p>For any questions or notices regarding these Terms of Service,please contact us at:</p>
+                            <p>For <b>DBC Pvt Ltd Narwana</b>: Email:<a href="mailto:ask.sanjey@gmail.com">ask.sanjey@gmail.com</a> Postal Address:DBC Pvt Ltd Narwana, Near Navdeep Stadium, Narwana, District Jind, Haryana, India - 126116.</p>
+                            <p>For Third-Party Developer (<b>VIDHI_PROJECTS Chandigarh</b>): Email:<a href="mailto:ask.vidhi.sharma@gmail.com">ask.vidhi.sharma@gmail.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">Privacy Policy</button>
+                        <div class="accordion-content">
+                            <h4>INFORMATION WE COLLECT (NON-REGISTRATION)</h4>
+                            <p>As this Service does not require login or signup,we do not collect personal information such as your name or email address directly. However, we may collect non-personal information automatically through your use of the Service, including:</p>
+                            <p>· Log Data: Your IP address, browser type, operating system, the referring web page, pages visited, and search terms.</p>
+                            <p>· Device Information: Information about the device you use to access the Service.</p>
+                            <p>· Cookies and Similar Technologies: We use cookies to collect information about your browsing activities to analyze website traffic and improve user experience.</p>
+                            
+                            <h4>USE OF INFORMATION</h4>
+                            <p>We use the collected non-personal information to:</p>
+                            <p>· Analyze trends and administer the Service.</p>
+                            <p>· Track users' movements around the Service.</p>
+                            <p>· Gather demographic information about our user base as a whole.</p>
+                            <p>· Improve the functionality and content of our Service.</p>
+                            
+                            <h4>DATA SHARING</h4>
+                            <p>We may share aggregated,non-personally identifiable information with third parties like <b>VIDHI_PROJECTS Chandigarh</b> for analytics and service improvement. We do not sell your data. We may disclose information if required by law.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">Copyright Policy</button>
+                        <div class="accordion-content">
+                            <p><b>DBC Pvt Ltd Narwana</b> respects intellectual property rights. All content, including that provided by <b>VIDHI_PROJECTS Chandigarh</b>, is either owned by us or licensed to us.</p>
+                            <p>If you believe any content on the Service infringes your copyright, please provide our designated Copyright Agent with a written communication containing the specifics required under Indian copyright law to the contact information provided in the Terms and Conditions section.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">Medical & Educational Disclaimer</button>
+                        <div class="accordion-content">
+                            <p>THE CONTENT PROVIDED ON PHARMASTUDY HUB, INCLUDING TEXT, GRAPHICS, IMAGES, QUIZZES, AND OTHER MATERIALS, IS FOR GENERAL INFORMATIONAL AND EDUCATIONAL PURPOSES ONLY. IT IS NOT INTENDED TO BE A SUBSTITUTE FOR PROFESSIONAL MEDICAL ADVICE, DIAGNOSIS, OR TREATMENT. ALWAYS SEEK THE ADVICE OF A QUALIFIED PHYSICIAN OR OTHER APPROPRIATE HEALTH PROVIDER WITH ANY QUESTIONS YOU MAY HAVE REGARDING A MEDICAL CONDITION. NEVER DISREGARD PROFESSIONAL MEDICAL ADVICE OR DELAY IN SEEKING IT BECAUSE OF SOMETHING YOU HAVE READ ON THIS SERVICE.</p>
+                            <p>THE <b>COMPANY</b> AND <b>VIDHI PROJECTS Chandigarh</b> EXPLICITLY DISCLAIM ANY LIABILITY FOR ANY ACTIONS TAKEN OR NOT TAKEN BASED ON THE CONTENT OF THIS SERVICE.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Contact Us Modal -->
+<!-- Contact Us Modal -->
+<div id="contact-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Contact Us</h2>
+            <button class="modal-close" onclick="closeModal('contact-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-text">PharmaStudy Hub is developed in collaboration between DBC Pvt Ltd Narwana and Vidhi Projects Chandigarh.</p>
+            <p class="modal-text">For inquiries:</p>
+            <ul class="modal-list">
+                <li><i class="fas fa-envelope"></i> DBC Pvt Ltd Narwana: <a href="mailto:ask.sanjey@gmail.com">ask.sanjey@gmail.com</a></li>
+                <li><i class="fas fa-envelope"></i> Vidhi Projects Chandigarh: <a href="mailto:ask.vidhi.sharma@gmail.com">ask.vidhi.sharma@gmail.com</a></li>
+            </ul>
+            <p class="modal-text">Alternatively, contact us via WhatsApp, Instagram, or Telegram:</p>
+            <a href="https://wa.me/+919518442690?text=Hello%20👋%2C%20I%E2%80%99m%20a%20user%20of%20PharmaStudy%20Hub%20%E2%80%94%20of%20your-%20DBC%20Pvt%20Ltd%20Narwana.%0A%0AI%E2%80%99d%20like%20to%20connect%20regarding%3A%0A%E2%80%A2%20Help%20%26%20Support%20(issues%2C%20queries%2C%20or%20doubts)%20🆘%0A%E2%80%A2%20Feedback%20%26%20Suggestions%20to%20improve%20%F0%9F%92%A1%0A%E2%80%A2%20General%20Guidance%20or%20Other%20Assistance%20🤝%0A%0ALooking%20forward%20to%20your%20support.%20" target="_blank" aria-label="Contact via WhatsApp" style="font-size: 2rem; color: #25D366; text-decoration: none;">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            &nbsp;&nbsp;
+            <a href="https://ig.me/m/sanjay.narwana?text=Hello%2C%20I%20have%20a%20query%20about%20PharmaStudy%20Hub." target="_blank" aria-label="Contact via Instagram" style="font-size: 2rem; color: #E1306C; text-decoration: none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+            &nbsp;&nbsp;
+            <a href="https://t.me/DBCcontactus?text=Hello%2C%20I%20have%20a%20query%20about%20PharmaStudy%20Hub." target="_blank" aria-label="Contact via Telegram" style="font-size: 2rem; color: #0088cc; text-decoration: none;">
+                <i class="fab fa-telegram"></i>
+            </a>
+        </div>
+    </div>
+</div>
+<!-- Paid Features Modal -->
+<div id="paid-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Premium Feature <i class="fas fa-gem"></i></h2>
+            <button class="modal-close" onclick="closeModal('paid-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-text">This service is available only for our paid members, subscribers, or paid batch students.</p>
+            <p class="modal-text">If you want to access these functions, please contact us to subscribe or join a paid batch.</p>
+            <button class="back-button" onclick="closeModal('paid-modal'); showContactModal()" style="margin-top: 16px;">
+ <i class="fas fa-envelope"></i>
+                Contact Us for Subscription</button>
+             
+        </div>
+    </div>
+</div>
+    <!-- Help Center Modal -->
+<div id="help-center-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Help Center <i class="fas fa-info-circle"></i></h2>
+            <button class="modal-close" onclick="closeModal('help-center-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-text">Welcome to the PharmaStudy Hub Help Center. Find answers to common questions, guides, and support resources here.</p>
+            <p class="modal-text">This section is under development. Please check back later or contact us for assistance.</p>
+ <button class="back-button" onclick="closeModal('help-center-modal'); showContactModal()" style="margin-top: 16px;">
+                <i class="fas fa-envelope"></i>
+                Contact Us
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Modal -->
+<div id="feedback-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Feedback</h2>
+            <button class="modal-close" onclick="closeModal('feedback-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-text">We value your feedback! Share your thoughts, suggestions, or issues to help us improve PharmaStudy Hub.</p>
+            <p class="modal-text">This section is under development. Please check back later or contact us to share your feedback.</p>
+ <button class="back-button" onclick="closeModal('feedback-modal'); showContactModal()" style="margin-top: 16px;">
+                <i class="fas fa-envelope"></i>
+                Contact Us
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Share Menu Modal -->
+<div id="share-modal" class="share-modal">
+    <div class="share-content">
+        <div class="share-header">
+            <h3 class="share-title"><i class="fas fa-share" style="color:#007BFF; font-size:14px;"></i> Share PharmaStudy Hub</h3>
+            <button class="share-close" onclick="closeShareMenu()">&times;</button>
+        </div>
+        <div class="share-body">
+            <p class="share-text">Empower a friend in pharmacy—unlock notes, tools, and study success together With DBC Pvt Ltd Narwana.</p>
+            <div class="share-platforms">
+                <a href="#" class="share-btn whatsapp" onclick="shareWhatsApp(event)" aria-label="Share via WhatsApp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="#" class="share-btn telegram" onclick="shareTelegram(event)" aria-label="Share via Telegram">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="#" class="share-btn facebook" onclick="shareFacebook(event)" aria-label="Share via Facebook">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a href="#" class="share-btn twitter" onclick="shareTwitter(event)" aria-label="Share via Twitter/X">
+                    <i class="fab fa-twitter"></i> Twitter/X
+                </a>
+                <button class="share-btn native" onclick="shareNative()" aria-label="Share via device">
+                    <i class="fas fa-share"></i> More...
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        
+        // Theme Management
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const themeToggle = document.querySelector('.theme-toggle');
+            const icon = themeToggle.querySelector('i');
+            
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                icon.className = 'fas fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                icon.className = 'fas fa-sun';
+            }
+        }
+        
+        // Check for saved theme preference or respect OS preference
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.body.setAttribute('data-theme', 'dark');
+                const themeToggle = document.querySelector('.theme-toggle');
+                const icon = themeToggle.querySelector('i');
+                icon.className = 'fas fa-sun';
+            }
+        }
+        
+        // Navigation functions
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            currentPage = pageId;
+        }
+        
+        function goBack() {
+            if (pageHistory.length > 0) {
+                const previousPage = pageHistory.pop();
+                showPage(previousPage);
+            } else {
+                showPage('home-page');
+            }
+        }
+        
+        function goToHome() {
+            pageHistory.length = 0;
+            showPage('home-page');
+        }
+        
+        
+
+        function showPaidModal() {
+            const modal = document.getElementById('paid-modal');
+            modal.style.display = 'flex';
+        }
+        // Modal functions
+        function showUnderDevelopment() {
+            const modal = document.getElementById('under-development-modal');
+            modal.style.display = 'flex';
+        }
+        
+        function showLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.style.display = 'flex';
+        }
+        
+    function showContactModal() {
+    const modal = document.getElementById('contact-modal');
+    modal.style.display = 'flex';
+}
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'none';
+        }
+        
+        // Accordion functionality
+        function toggleAccordion(element) {
+            // Toggle active class on header
+            element.classList.toggle('active');
+            
+            // Get the content element
+            const content = element.nextElementSibling;
+            
+            // Close all other accordion items
+            const allHeaders = document.querySelectorAll('.accordion-header');
+            const allContents = document.querySelectorAll('.accordion-content');
+            
+            allHeaders.forEach(header => {
+                if (header !== element) {
+                    header.classList.remove('active');
+                }
+            });
+            
+            allContents.forEach(item => {
+                if (item !== content) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle current content
+            content.classList.toggle('active');
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        };
+        function showHelpCenterModal() {
+    const modal = document.getElementById('help-center-modal');
+    modal.style.display = 'flex';
+}
+
+    
+function showFeedbackModal() {
+    const modal = document.getElementById('feedback-modal');
+    modal.style.display = 'flex';
+}
+
+// Share Functionality
+const siteUrl = window.location.href; // Current page URL for sharing
+const shareMessage ='Discover 𝗣𝗵𝗮𝗿𝗺𝗮𝗦𝘁𝘂𝗱𝘆 𝗛𝘂𝗯✨Your trusted companion for pharmacy excellence—brought to you by DBC Pvt Ltd Narwana in collaboration with VIDHI_PROJECTS Chandigarh. 📚 Unlock free *notes, smart study tools,* and expert insights designed to help pharmacy students succeed with confidence. 🌟 𝗝𝗼𝗶𝗻 𝗮 𝗴𝗿𝗼𝘄𝗶𝗻𝗴 𝗰𝗼𝗺𝗺𝘂𝗻𝗶𝘁𝘆 𝗼𝗳 𝗲𝗺𝗽𝗼𝘄𝗲𝗿𝗲𝗱 𝗹𝗲𝗮𝗿𝗻𝗲𝗿𝘀 𝗮𝗻𝗱 𝗳𝘂𝘁𝘂𝗿𝗲 𝗽𝗵𝗮𝗿𝗺𝗮𝗰𝗶𝘀𝘁𝘀. 🤝 Share this resource with a friend and build your journey together. 📩 Contact Us DBC Pvt Ltd Narwana: ask.sanjey@gmail.com , Vidhi Projects Chandigarh: ask.vidhi.sharma@gmail.com .💊 PharmaStudy Hub—Where knowledge meets success. #PharmaStudy Hub #DBC Pvt Ltd Narwana.';
+function toggleShareMenu() {
+    const modal = document.getElementById('share-modal');
+    modal.classList.toggle('active');
+}
+
+function closeShareMenu() {
+    document.getElementById('share-modal').classList.remove('active');
+}
+
+function shareWhatsApp(event) {
+    event.preventDefault();
+    const encodedMessage = encodeURIComponent(shareMessage + '\n\n' + siteUrl);
+    window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+    closeShareMenu();
+}
+
+function shareTelegram(event) {
+    event.preventDefault();
+    const encodedMessage = encodeURIComponent(shareMessage + '\n\n' + siteUrl);
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(siteUrl)}&text=${encodedMessage}`, '_blank');
+    closeShareMenu();
+}
+
+function shareFacebook(event) {
+    event.preventDefault();
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(siteUrl)}`, '_blank');
+    closeShareMenu();
+}
+
+function shareTwitter(event) {
+    event.preventDefault();
+    const encodedMessage = encodeURIComponent(shareMessage);
+    window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(siteUrl)}&text=${encodedMessage}`, '_blank');
+    closeShareMenu();
+}
+
+function shareNative() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'DBC Pvt Ltd Narwana',
+            text: shareMessage,
+            url: siteUrl
+        }).then(() => {
+            closeShareMenu();
+        }).catch(() => {
+            // Fallback to a general share prompt if needed
+            alert('Sharing options available via your device—copy the link: Team DBC Pvt Ltd Narwana ' + siteUrl);
+        });
+    } else {
+        // Fallback for non-supporting browsers: Copy to clipboard
+        navigator.clipboard.writeText(shareMessage + '\n\n' + siteUrl).then(() => {
+            alert('Link copied! Paste it anywhere to share: Team D.B.C.');
+            closeShareMenu();
+        });
+    }
+}
+
+// Close share menu on outside click
+window.onclick = function(event) {
+    const modal = document.getElementById('share-modal');
+    if (event.target === modal) {
+        closeShareMenu();
+    }
+    // Preserve existing modal close logic for other modals
+};
+
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            
+            // Prevent text selection
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+            });
+            
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>

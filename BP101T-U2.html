@@ -1,0 +1,366 @@
+
+
+        .back-button:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Chapter Content */
+        .chapter-container {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+        }
+
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 24px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        .subsection-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin: 16px 0 8px;
+        }
+
+        .chapter-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .key-point {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: var(--radius-sm);
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        .diagram-placeholder {
+            background: var(--bg-tertiary);
+            border: 1px dashed var(--text-tertiary);
+            padding: 16px;
+            margin: 16px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--bg-tertiary);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+        }
+
+        
+</head>
+<body>
+    <!-- Header (Copied from index.html) -->
+    <header class="header">
+        <div class="logo" onclick="showLegalModal()" aria-label="PharmaStudy Hub Legal Information">
+            <div class="logo-icon">
+                <i class="fas fa-pills"></i>
+            </div>
+            <div>
+                <div class="logo-text">PharmaStudy Hub</div>
+                <div class="logo-subtext">DBC Pvt Ltd Narwana</div>
+            </div>
+        </div>
+        <div class="nav-container">
+            <button class="share-toggle" onclick="toggleShareMenu()" aria-label="Share PharmaStudy Hub">
+                <i class="fas fa-share-alt"></i>
+            </button>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Back Button -->
+        <button class="back-button" onclick="window.close()">
+            <i class="fas fa-arrow-left"></i>
+            Back to Units
+        </button>
+
+        <!-- Chapter Content -->
+        <div class="chapter-container">
+            <h1 class="chapter-title">Unit 1: Human Anatomy and Physiology I (BP101T)</h1>
+            <p class="chapter-text">This unit provides a comprehensive foundation for B.Pharm students, covering the structural and functional organization of the human body. Understanding these concepts is critical for pharmacists to predict drug behavior, optimize formulations, and ensure effective patient counseling. The unit is divided into three key areas: Introduction to the Human Body, Cellular Level of Organization, and Tissue Level of Organization.</p>
+
+            <!-- Section 1: Introduction to the Human Body -->
+            <h2 class="section-title"><i class="fas fa-user"></i> 1. Introduction to the Human Body</h2>
+            <p class="chapter-text">The human body is a highly organized system that maintains homeostasis through coordinated interactions among cells, tissues, organs, and systems. Anatomy (structure) and physiology (function) are interlinked disciplines that form the basis for understanding drug action, metabolism, and pharmacokinetics.</p>
+
+            <h3 class="subsection-title">1.1 Definition and Scope</h3>
+            <p class="chapter-text">Anatomy, derived from Greek "anatome" (to cut up), examines the body’s structure at macroscopic (gross anatomy) and microscopic (histology) levels. Physiology, from "physis" (nature) and "logos" (study), explores how these structures function to sustain life. For pharmacists, this knowledge is essential for:</p>
+            <ul>
+                <li>Understanding drug delivery routes (e.g., oral drugs interact with gastrointestinal anatomy).</li>
+                <li>Predicting drug absorption based on physiological barriers (e.g., blood-brain barrier).</li>
+                <li>Assessing organ-specific drug metabolism (e.g., liver’s role in first-pass metabolism).</li>
+            </ul>
+            <div class="key-point">Key Point: Anatomy and physiology inform pharmacokinetic parameters like absorption, distribution, metabolism, and excretion (ADME), critical for drug design.</div>
+
+            <h3 class="subsection-title">1.2 Levels of Structural Organization</h3>
+            <p class="chapter-text">The body is organized hierarchically:</p>
+            <ol>
+                <li><strong>Chemical Level:</strong> Atoms and molecules (e.g., proteins, lipids) form the basis of cellular structures.</li>
+                <li><strong>Cellular Level:</strong> Cells are the basic units of life, specialized for specific functions (e.g., hepatocytes metabolize drugs).</li>
+                <li><strong>Tissue Level:</strong> Groups of similar cells form tissues (e.g., epithelial tissue in the skin as a drug barrier).</li>
+                <li><strong>Organ Level:</strong> Organs combine tissues for complex functions (e.g., stomach in drug absorption).</li>
+                <li><strong>System Level:</strong> Organ systems (e.g., digestive, nervous) work together.</li>
+                <li><strong>Organism Level:</strong> The entire body integrates all systems.</li>
+            </ol>
+            <div class="diagram-placeholder">[Diagram: Levels of Structural Organization – Chemical to Organism]</div>
+
+            <h3 class="subsection-title">1.3 Anatomical Terminology</h3>
+            <p class="chapter-text">Standard terms describe body positions and directions:</p>
+            <table>
+                <tr>
+                    <th>Term</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Superior/Inferior</td>
+                    <td>Above/below (e.g., head is superior to chest).</td>
+                </tr>
+                <tr>
+                    <td>Anterior/Posterior</td>
+                    <td>Front/back (e.g., heart is anterior to spine).</td>
+                </tr>
+                <tr>
+                    <td>Medial/Lateral</td>
+                    <td>Toward/away from midline (e.g., nose is medial to eyes).</td>
+                </tr>
+            </table>
+            <p class="chapter-text">Planes (sagittal, frontal, transverse) and cavities (dorsal, ventral) further describe spatial relationships, aiding pharmacists in understanding drug administration sites.</p>
+
+            <h3 class="subsection-title">1.4 Homeostasis</h3>
+            <p class="chapter-text">Homeostasis maintains stable internal conditions (e.g., temperature, pH). It involves:</p>
+            <ul>
+                <li><strong>Negative Feedback:</strong> Reverses deviations (e.g., insulin lowers blood glucose).</li>
+                <li><strong>Positive Feedback:</strong> Amplifies changes (e.g., oxytocin in childbirth).</li>
+            </ul>
+            <div class="key-point">Key Point: Drugs often target homeostatic mechanisms (e.g., antihypertensives regulate blood pressure).</div>
+
+            <!-- Section 2: Cellular Level of Organization -->
+            <h2 class="section-title"><i class="fas fa-dna"></i> 2. Cellular Level of Organization</h2>
+            <p class="chapter-text">Cells are the basic structural and functional units of life, critical for drug interactions. For pharmacists, understanding cellular processes informs drug targeting (e.g., receptor-specific drugs).</p>
+
+            <h3 class="subsection-title">2.1 Cell Structure</h3>
+            <p class="chapter-text">A typical cell consists of:</p>
+            <ul>
+                <li><strong>Plasma Membrane:</strong> A phospholipid bilayer with proteins that controls entry/exit of substances (e.g., affects drug permeability).</li>
+                <li><strong>Cytoplasm:</strong> Contains cytosol and organelles (e.g., mitochondria for energy, relevant for drugs like metformin).</li>
+                <li><strong>Nucleus:</strong> Houses DNA, controlling protein synthesis (target for chemotherapeutic agents).</li>
+            </ul>
+            <div class="diagram-placeholder">[Diagram: Structure of a Human Cell]</div>
+
+            <h3 class="subsection-title">2.2 Cell Functions</h3>
+            <p class="chapter-text">Key functions include:</p>
+            <ul>
+                <li><strong>Metabolism:</strong> Catabolism (energy release) and anabolism (synthesis), affected by drugs like statins.</li>
+                <li><strong>Transport:</strong> Passive (diffusion, osmosis) and active (pumps, endocytosis) mechanisms influence drug uptake.</li>
+                <li><strong>Cell Division:</strong> Mitosis (somatic cells) and meiosis (gametes) are targets for anticancer drugs.</li>
+            </ul>
+
+            <h3 class="subsection-title">2.3 Cell Communication</h3>
+            <p class="chapter-text">Cells communicate via signaling molecules and receptors, critical for drugs like beta-blockers that target adrenergic receptors. Types include:</p>
+            <ul>
+                <li>Autocrine (self-signaling).</li>
+                <li>Paracrine (local signaling).</li>
+                <li>Endocrine (hormonal, long-distance).</li>
+            </ul>
+            <div class="key-point">Key Point: Receptor-ligand interactions are the basis for many pharmacological interventions.</div>
+
+            <!-- Section 3: Tissue Level of Organization -->
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> 3. Tissue Level of Organization</h2>
+            <p class="chapter-text">Tissues are groups of similar cells performing specific functions. For pharmacists, tissues are critical as drug administration sites and barriers.</p>
+
+            <h3 class="subsection-title">3.1 Epithelial Tissue</h3>
+            <p class="chapter-text">Covers surfaces and lines cavities, acting as a barrier or absorptive surface:</p>
+            <ul>
+                <li><strong>Types:</strong> Simple (single layer, e.g., alveoli for gas exchange) and stratified (multiple layers, e.g., skin).</li>
+                <li><strong>Functions:</strong> Protection (skin), absorption (intestines), secretion (glands).</li>
+            </ul>
+            <div class="key-point">Key Point: Epithelial tissue in the gut influences oral drug bioavailability.</div>
+
+            <h3 class="subsection-title">3.2 Connective Tissue</h3>
+            <p class="chapter-text">Supports and binds structures, with a matrix of fibers and cells:</p>
+            <ul>
+                <li><strong>Types:</strong> Loose (adipose), dense (tendons), specialized (bone, cartilage, blood).</li>
+                <li><strong>Cells:</strong> Fibroblasts, adipocytes, macrophages.</li>
+                <li><strong>Pharmacy Relevance:</strong> Blood as a connective tissue transports drugs; bone marrow is a site for hematopoiesis, affected by drugs like erythropoietin.</li>
+            </ul>
+
+            <h3 class="subsection-title">3.3 Muscular Tissue</h3>
+            <p class="chapter-text">Enables movement:</p>
+            <ul>
+                <li><strong>Skeletal:</strong> Voluntary, striated (target for muscle relaxants).</li>
+                <li><strong>Smooth:</strong> Involuntary, in organs (e.g., bronchodilators affect airway smooth muscle).</li>
+                <li><strong>Cardiac:</strong> Involuntary, heart-specific (target for beta-blockers).</li>
+            </ul>
+
+            <h3 class="subsection-title">3.4 Nervous Tissue</h3>
+            <p class="chapter-text">Conducts impulses for communication:</p>
+            <ul>
+                <li><strong>Neurons:</strong> Transmit signals (target for antidepressants, anticonvulsants).</li>
+                <li><strong>Neuroglia:</strong> Support neurons, maintain homeostasis.</li>
+            </ul>
+            <div class="diagram-placeholder">[Diagram: Types of Tissues and Their Structures]</div>
+        </div>
+    </main>
+
+    <!-- Footer (Copied from index.html) -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">PharmaStudy Hub</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link" onclick="showLegalModal()">About Us</a>
+                    <a href="#" class="footer-link" onclick="showLegalModal()">Contact</a>
+                    <a href="#" class="footer-link" onclick="showLegalModal()">Terms of Service</a>
+                    <a href="#" class="footer-link" onclick="showLegalModal()">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Resources</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Study Guides</a>
+                    <a href="#" class="footer-link">Practice Tests</a>
+                    <a href="#" class="footer-link">Question Bank</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Connect</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Facebook</a>
+                    <a href="#" class="footer-link">Twitter</a>
+                    <a href="#" class="footer-link">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="copyright" onclick="showLegalModal()">© 2025 DBC Pvt Ltd Narwana. All rights reserved.</div>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+                <span>Toggle Theme</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Share Modal (Copied from index.html) -->
+    <div id="share-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('share-modal')">&times;</button>
+            <h2>Share PharmaStudy Hub</h2>
+            <div class="share-options">
+                <button class="share-option">Share via WhatsApp</button>
+                <button class="share-option">Share via Email</button>
+                <button class="share-option">Copy Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Modal (Copied from index.html) -->
+    <div id="legal-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('legal-modal')">&times;</button>
+            <h2>Legal Information</h2>
+            <p>PharmaStudy Hub is a platform by DBC Pvt Ltd Narwana, dedicated to providing high-quality educational resources for pharmacy students. All content is for educational purposes only and should not be considered professional medical advice.</p>
+            <p>Contact: support@pharmastudyhub.com</p>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle (Copied from index.html)
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeToggleIcon();
+        }
+
+        function updateThemeToggleIcon() {
+            const theme = document.documentElement.getAttribute('data-theme');
+            const icons = document.querySelectorAll('.theme-toggle i');
+            icons.forEach(icon => {
+                icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            });
+        }
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeToggleIcon();
+
+        // Share and Legal Modal Functions (Copied from index.html)
+        function toggleShareMenu() {
+            const shareModal = document.getElementById('share-modal');
+            shareModal.style.display = shareModal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function showLegalModal() {
+            document.getElementById('legal-modal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Placeholder for share options (replace with actual functionality if needed)
+        document.querySelectorAll('.share-option').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Share functionality is under development.');
+            });
+        });
+    </script>
+</body>
+</html>
